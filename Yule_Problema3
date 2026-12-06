@@ -1,1 +1,40 @@
 
+# Programa de gestion de inventario y reabastecimiento
+
+# Matriz con los datos de los articulos
+inventario = [
+    ["A001", "Teclado", 8, 15],
+    ["A002", "Mouse", 20, 10],
+    ["A003", "Monitor", 3, 8],
+    ["A004", "Audifonos", 12, 12],
+    ["A005", "Webcam", 4, 10]
+]
+
+# Funcion para calcular la cantidad a pedir
+def calcular_cantidad(stock_actual, stock_minimo):
+
+    if stock_actual < stock_minimo:
+        cantidad = stock_minimo - stock_actual
+    else:
+        cantidad = 0
+
+    return cantidad
+
+
+# Recorrer la matriz y mostrar los resultados
+print("INFORME DE REABASTECIMIENTO")
+print("--------------------------------")
+
+for articulo in inventario:
+
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad_pedir = calcular_cantidad(stock_actual, stock_minimo)
+
+    print("Articulo:", nombre)
+    print("Cantidad que debe solicitarse:", cantidad_pedir)
+    print("--------------------------------")
+
